@@ -61,10 +61,7 @@ fun MainMVVMPage() {
             tfFirstNum.value.toString(),
             onValueChange = { tfFirstNum.value = it },
             label = { Text("First Number") },
-            colors = TextFieldDefaults.colors(
-                unfocusedContainerColor = Color.LightGray,
 
-                ),
             keyboardOptions = KeyboardOptions(
                 keyboardType = KeyboardType.Number
             )
@@ -75,10 +72,7 @@ fun MainMVVMPage() {
             tfSecondNum.value.toString(),
             onValueChange = { tfSecondNum.value = it },
             label = { Text("Second Number") },
-            colors = TextFieldDefaults.colors(
-                unfocusedContainerColor = Color.LightGray,
 
-                ),
             keyboardOptions = KeyboardOptions(
                 keyboardType = KeyboardType.Number
             )
