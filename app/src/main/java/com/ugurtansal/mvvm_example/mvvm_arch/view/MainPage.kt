@@ -16,6 +16,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -45,9 +46,9 @@ class MainPage : ComponentActivity() {
 fun MainMVVMPage() {
     val tfFirstNum = remember { mutableStateOf("") }
     val tfSecondNum = remember { mutableStateOf("") }
-    val result = remember { mutableStateOf("0") }
-    val viewModel: MainPageViewModel= viewModel()
 
+    val viewModel: MainPageViewModel = viewModel()
+    val result = viewModel.result.observeAsState("0")
 
     Column(
         Modifier.fillMaxSize(),
@@ -85,15 +86,14 @@ fun MainMVVMPage() {
 
         Button(onClick = {
 
-            viewModel.addCalculation(tfFirstNum.value,tfSecondNum.value)
-            result.value =viewModel.result
+            viewModel.addCalculation(tfFirstNum.value, tfSecondNum.value)
 
         }) {
             Text("Add")
         }
         Button(onClick = {
-            viewModel.multiplyCalculation(tfFirstNum.value,tfSecondNum.value)
-            result.value = viewModel.result
+            viewModel.multiplyCalculation(tfFirstNum.value, tfSecondNum.value)
+
 
         }) {
             Text("Multiply")

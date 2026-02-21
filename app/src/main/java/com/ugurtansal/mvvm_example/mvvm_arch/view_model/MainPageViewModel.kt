@@ -1,15 +1,21 @@
 package com.ugurtansal.mvvm_example.mvvm_arch.view_model
 
+import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 
 class MainPageViewModel: ViewModel() {
-    var result: String = "0"
+    var result= MutableLiveData<String>()
+    init {
+        result= MutableLiveData<String>("0")
+    }
 
     fun addCalculation(firstNum: String, secondNum: String) {
-        result= (firstNum.toInt() + secondNum.toInt() ?: 0).toString()
+        val resultCalc=(firstNum.toInt() + secondNum.toInt() ?: 0).toString()
+        result.value=resultCalc
     }
 
     fun multiplyCalculation(firstNum: String, secondNum: String) {
-         result= (firstNum.toInt() * secondNum.toInt() ?: 0).toString()
+         val resultCalc= (firstNum.toInt() * secondNum.toInt() ?: 0).toString()
+        result.value=resultCalc
     }
 }
